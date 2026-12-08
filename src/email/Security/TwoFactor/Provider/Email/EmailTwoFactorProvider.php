@@ -52,8 +52,8 @@ class EmailTwoFactorProvider implements TwoFactorProviderInterface
             return false;
         }
 
-        // Strip any user added spaces
-        $authenticationCode = str_replace(' ', '', $authenticationCode);
+        // Strip any user added whitespace
+        $authenticationCode = preg_replace('/\s+/', '', $authenticationCode) ?? $authenticationCode;
 
         return $user->getEmailAuthCode() === $authenticationCode;
     }

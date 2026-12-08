@@ -76,7 +76,7 @@ class GoogleAuthenticatorTest extends TestCase
     /**
      * @test
      */
-    public function checkCode_codeWithSpaces_stripSpacesBeforeCheck(): void
+    public function checkCode_codeWithWhitespace_stripWhitespaceBeforeCheck(): void
     {
         $this->totp
             ->expects($this->once())
@@ -84,7 +84,7 @@ class GoogleAuthenticatorTest extends TestCase
             ->with('123456', null, 123)
             ->willReturn(true);
 
-        $this->authenticator->checkCode($this->user, ' 123 456 ');
+        $this->authenticator->checkCode($this->user, " 123\t4\n56\r ");
     }
 
     /**

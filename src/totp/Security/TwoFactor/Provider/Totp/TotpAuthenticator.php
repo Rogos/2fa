@@ -30,8 +30,8 @@ class TotpAuthenticator implements TotpAuthenticatorInterface
 
     public function checkCode(TwoFactorInterface $user, string $code): bool
     {
-        // Strip any user added spaces
-        $code = str_replace(' ', '', $code);
+        // Strip any user added whitespace
+        $code = preg_replace('/\s+/', '', $code) ?? $code;
 
         return $this->totpFactory->createTotpForUser($user)->verify($code, null, $this->window);
     }

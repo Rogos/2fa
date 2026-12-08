@@ -16,7 +16,7 @@ class EmailTwoFactorProviderTest extends TestCase
 {
     private const VALID_AUTH_CODE = 'validCode';
     private const INVALID_AUTH_CODE = 'invalidCode';
-    private const VALID_AUTH_CODE_WITH_SPACES = ' valid Code ';
+    private const VALID_AUTH_CODE_WITH_SPACES = " valid\tCo\nde ";
 
     /**
      * @var MockObject|CodeGeneratorInterface
