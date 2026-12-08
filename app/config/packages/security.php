@@ -62,6 +62,8 @@ $config = [
         ['path' => '^/login', 'role' => 'IS_AUTHENTICATED_ANONYMOUSLY'],
         ['path' => '^/alwaysAccessible', 'role' => 'IS_AUTHENTICATED_ANONYMOUSLY'],
         ['path' => '^/2fa', 'role' => 'IS_AUTHENTICATED_2FA_IN_PROGRESS'],
+        ['path' => '^/authenticated$', 'role' => 'IS_AUTHENTICATED'],
+        ['path' => '^/authenticatedExpression$', 'allow_if' => 'is_authenticated()'],
         ['path' => '^/members', 'role' => ['ROLE_USER', 'ROLE_ADMIN']],
     ],
 ];

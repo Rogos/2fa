@@ -20,6 +20,10 @@
 			<argument type="service" id="scheb_two_factor.security.authentication.trust_resolver.inner" />
 		</service>
 
+		<service id="scheb_two_factor.security.access.two_factor_aware_authenticated_voter" class="Scheb\TwoFactorBundle\Security\Authorization\Voter\TwoFactorAwareAuthenticatedVoter" decorates="security.access.authenticated_voter">
+			<argument type="service" id="scheb_two_factor.security.access.two_factor_aware_authenticated_voter.inner" />
+		</service>
+
 		<service id="scheb_two_factor.security.access.authenticated_voter" class="Scheb\TwoFactorBundle\Security\Authorization\Voter\TwoFactorInProgressVoter">
 			<tag name="security.voter" priority="249" />
 		</service>
