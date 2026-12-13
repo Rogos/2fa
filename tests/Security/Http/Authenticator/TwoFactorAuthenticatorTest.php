@@ -89,6 +89,11 @@ class TwoFactorAuthenticatorTest extends TestCase
 
         $this->twoFactorFirewallConfig
             ->expects($this->any())
+            ->method('getFirewallName')
+            ->willReturn(self::FIREWALL_NAME);
+
+        $this->twoFactorFirewallConfig
+            ->expects($this->any())
             ->method('getAuthCodeFromRequest')
             ->with($this->request)
             ->willReturn(self::CODE);
@@ -151,9 +156,13 @@ class TwoFactorAuthenticatorTest extends TestCase
     /**
      * @return MockObject|TwoFactorTokenInterface
      */
-    private function createTwoFactorToken(?TokenInterface $authenticatedToken = null, bool $allProvidersAuthenticated = false): MockObject
+    private function createTwoFactorToken(?TokenInterface $authenticatedToken = null, bool $allProvidersAuthenticated = false, string $firewallName = self::FIREWALL_NAME): MockObject
     {
         $token = $this->createMock(TwoFactorTokenInterface::class);
+        $token
+            ->expects($this->any())
+            ->method('getProviderKey')
+            ->willReturn($firewallName);
         $token
             ->expects($this->any())
             ->method('getAuthenticatedToken')
@@ -253,6 +262,19 @@ class TwoFactorAuthenticatorTest extends TestCase
     {
         $this->stubTokenStorageHasToken($this->createMock(TokenInterface::class));
         $this->expectException(AccessDeniedException::class);
+        $this->authenticator->authenticate($this->request);
+    }
+
+    /**
+     * @test
+     */
+    public function authenticate_twoFactorTokenOfDifferentFirewall_throwAccessDeniedException(): void
+    {
+        $this->stubTokenStorageHasToken($this->createTwoFactorToken(null, false, 'otherFirewallName'));
+
+        $this->eventDispatcher->expects($this->never())->method('dispatch');
+        $this->expectException(AccessDeniedException::class);
+
         $this->authenticator->authenticate($this->request);
     }
 
