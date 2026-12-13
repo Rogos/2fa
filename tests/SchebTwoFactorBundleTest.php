@@ -10,6 +10,7 @@ use Scheb\TwoFactorBundle\DependencyInjection\Compiler\MailerCompilerPass;
 use Scheb\TwoFactorBundle\DependencyInjection\Compiler\RememberMeServicesDecoratorCompilerPass;
 use Scheb\TwoFactorBundle\DependencyInjection\Compiler\TwoFactorFirewallConfigCompilerPass;
 use Scheb\TwoFactorBundle\DependencyInjection\Compiler\TwoFactorProviderCompilerPass;
+use Scheb\TwoFactorBundle\DependencyInjection\Compiler\TwoFactorSharedContextCompilerPass;
 use Scheb\TwoFactorBundle\DependencyInjection\Factory\Security\TwoFactorFactory;
 use Scheb\TwoFactorBundle\SchebTwoFactorBundle;
 use Symfony\Bundle\SecurityBundle\DependencyInjection\Security\Factory\FirewallListenerFactoryInterface;
@@ -30,6 +31,7 @@ class SchebTwoFactorBundleTest extends TestCase
             $this->isInstanceOf(RememberMeServicesDecoratorCompilerPass::class),
             $this->isInstanceOf(TwoFactorProviderCompilerPass::class),
             $this->isInstanceOf(TwoFactorFirewallConfigCompilerPass::class),
+            $this->isInstanceOf(TwoFactorSharedContextCompilerPass::class),
             $this->isInstanceOf(MailerCompilerPass::class),
         ];
 
