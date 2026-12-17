@@ -1,3 +1,6 @@
+> **Fork of scheb/2fa 5.13.2 (5.13.3):** security fixes cherry-picked from 7.x (IS_AUTHENTICATED during 2FA, shared-context firewalls, check path of another firewall, whitespace in codes) and support for `spomky-labs/otphp` ^11.4.4, for projects that stay on Symfony 5.4.
+> Remove it and use upstream `scheb/2fa` ^7.17 once the project is on Symfony 6.4+. Branch `5.x-security`, see `git log v5.13.2..v5.13.3`.
+
 scheb/2fa
 =========
 
