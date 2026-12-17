@@ -12,8 +12,10 @@
         }
     ],
     "require": {
-        "scheb/2fa-bundle": "self.version",
-        "lcobucci/jwt": "^3.4|^4.0"
+        "scheb/2fa-bundle": "self.version"
+    },
+    "suggest": {
+        "lcobucci/jwt": "^3.4|^4.0, needed to encode the trusted device token"
     },
     "autoload": {
         "psr-4": {
