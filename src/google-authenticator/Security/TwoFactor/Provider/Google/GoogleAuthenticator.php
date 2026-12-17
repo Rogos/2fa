@@ -33,7 +33,16 @@ class GoogleAuthenticator implements GoogleAuthenticatorInterface
         // Strip any user added whitespace
         $code = preg_replace('/\s+/', '', $code) ?? $code;
 
-        return $this->totpFactory->createTotpForUser($user)->verify($code, null, $this->window);
+        $totp = $this->totpFactory->createTotpForUser($user);
+        $now = time();
+        // otphp 11 takes the tolerance as leeway in seconds below one period, so the window of whole periods is checked here
+        for ($step = -$this->window; $step <= $this->window; ++$step) {
+            if ($totp->verify($code, $now + $step * $totp->getPeriod())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function getQRContent(TwoFactorInterface $user): string

@@ -38,6 +38,10 @@ class TotpAuthenticatorTest extends TestCase
     {
         $this->user = $this->createMock(TwoFactorInterface::class);
         $this->totp = $this->createMock(TOTPInterface::class);
+        $this->totp
+            ->expects($this->any())
+            ->method('getPeriod')
+            ->willReturn(30);
 
         $this->totpFactory = $this->createMock(TotpFactory::class);
         $this->totpFactory
@@ -46,7 +50,7 @@ class TotpAuthenticatorTest extends TestCase
             ->with($this->user)
             ->willReturn($this->totp);
 
-        $this->authenticator = new TotpAuthenticator($this->totpFactory, 123);
+        $this->authenticator = new TotpAuthenticator($this->totpFactory, 1);
     }
 
     /**
@@ -56,7 +60,7 @@ class TotpAuthenticatorTest extends TestCase
     public function checkCode_validateCode_returnBoolean($code, $expectedReturnValue): void
     {
         $this->totp
-            ->expects($this->once())
+            ->expects($this->atLeastOnce())
             ->method('verify')
             ->with($code)
             ->willReturn($expectedReturnValue);
@@ -76,12 +80,33 @@ class TotpAuthenticatorTest extends TestCase
     /**
      * @test
      */
+    public function checkCode_invalidCode_checkWholeWindowOfPeriods(): void
+    {
+        $timestamps = [];
+        $this->totp
+            ->expects($this->any())
+            ->method('verify')
+            ->willReturnCallback(function ($code, $timestamp) use (&$timestamps) {
+                $timestamps[] = $timestamp;
+
+                return false;
+            });
+
+        $this->authenticator->checkCode($this->user, '123456');
+
+        $this->assertCount(3, $timestamps);
+        $this->assertSame([30, 30], [$timestamps[1] - $timestamps[0], $timestamps[2] - $timestamps[1]]);
+    }
+
+    /**
+     * @test
+     */
     public function checkCode_codeWithWhitespace_stripWhitespaceBeforeCheck(): void
     {
         $this->totp
             ->expects($this->once())
             ->method('verify')
-            ->with('123456', null, 123)
+            ->with('123456')
             ->willReturn(true);
 
         $this->authenticator->checkCode($this->user, " 123\t4\n56\r ");

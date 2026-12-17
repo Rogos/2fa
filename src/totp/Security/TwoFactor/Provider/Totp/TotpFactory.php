@@ -6,6 +6,7 @@ namespace Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp;
 
 use OTPHP\TOTP;
 use OTPHP\TOTPInterface;
+use Psr\Clock\ClockInterface;
 use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface;
 
 /**
@@ -28,8 +29,19 @@ class TotpFactory
      */
     private $customParameters;
 
+    /**
+     * @var ClockInterface
+     */
+    private $clock;
+
     public function __construct(?string $server, ?string $issuer, array $customParameters)
     {
+        $this->clock = new class() implements ClockInterface {
+            public function now(): \DateTimeImmutable
+            {
+                return new \DateTimeImmutable();
+            }
+        };
         $this->server = $server;
         $this->issuer = $issuer;
         $this->customParameters = $customParameters;
@@ -46,7 +58,8 @@ class TotpFactory
             $totpConfiguration->getSecret(),
             $totpConfiguration->getPeriod(),
             $totpConfiguration->getAlgorithm(),
-            $totpConfiguration->getDigits()
+            $totpConfiguration->getDigits(),
+            clock: $this->clock
         );
 
         $userAndHost = $user->getTotpAuthenticationUsername().($this->server ? '@'.$this->server : '');

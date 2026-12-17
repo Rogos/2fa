@@ -13,7 +13,8 @@
     ],
     "require": {
         "scheb/2fa-bundle": "self.version",
-        "spomky-labs/otphp": "^9.1|^10.0",
+        "spomky-labs/otphp": "^11.4.4",
+        "psr/clock": "^1.0",
         "paragonie/constant_time_encoding": "^2.2"
     },
     "autoload": {
