@@ -23,7 +23,6 @@
         "symfony/property-access": "^4.4|^5.0",
         "symfony/security-bundle": "^4.4.1|^5.0",
         "symfony/twig-bundle": "^4.4|^5.0",
-        "lcobucci/jwt": "^3.4|^4.0",
         "spomky-labs/otphp": "^11.4.4",
         "psr/clock": "^1.0",
         "paragonie/constant_time_encoding": "^2.2",
@@ -69,5 +68,8 @@
     },
     "conflict": {
         "scheb/two-factor-bundle": "*"
+    },
+    "suggest": {
+        "lcobucci/jwt": "^3.4|^4.0, needed for trusted devices (scheb/2fa-trusted-device)"
     }
 }
